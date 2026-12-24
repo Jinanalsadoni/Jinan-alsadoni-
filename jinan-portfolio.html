@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jinan Alsadoni – Engineering portfolio</title>
+<meta name="claude:search" content="Personal engineering portfolio of Jinan Alsadoni covering enterprise architecture, cybersecurity governance, data analytics and Android concepts. Visitors explore an interactive fictional architecture map and a cybersecurity lab. Dark navy design with blue, cyan and violet accents.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&family=Source+Serif+4:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;--bg:#0b1020;--p:#121a30;--l:#27324f;--t:#e9edf8;--m:#9ba7c4;--b:#4c7dff;--c:#45d6e6;--v:#9b7bff;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*:before,*:after{box-sizing:inherit}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg) linear-gradient(#ffffff07 1px,transparent 1px) 0 0/48px 48px;color:var(--t);font:15px/1.65 Sora,system-ui,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:0 24px 90px 90px}section{padding:84px 0 0}
+h1{font-size:clamp(2.3rem,6vw,4.6rem);line-height:1.08;margin:12px 0;letter-spacing:-.03em}h2{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 8px}h3{margin:0 0 6px;font-size:1.05rem}
+p{color:var(--m);margin:6px 0 16px;max-width:64ch}a{color:var(--c)}
+button,.btn{font:inherit;color:var(--t);background:var(--p);border:1px solid var(--l);border-radius:10px;padding:9px 16px;cursor:pointer;text-decoration:none;transition:.25s}
+button:hover,.btn:hover{border-color:var(--c);transform:translateY(-2px)}button:focus-visible,a:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.on{background:linear-gradient(120deg,var(--b),var(--v));border-color:transparent}
+.row{display:flex;flex-wrap:wrap;gap:10px}.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.card{background:#121a30cc;border:1px solid var(--l);border-radius:18px;padding:22px;backdrop-filter:blur(10px)}
+.tag{display:inline-block;font-size:.72rem;border:1px solid var(--l);border-radius:99px;padding:2px 10px;margin:3px 4px 0 0;color:var(--m)}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:40px 0}.hero>*{position:relative}.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.75}
+nav{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:6px}
+nav a{width:44px;height:38px;display:grid;place-items:center;border:1px solid var(--l);background:var(--p);border-radius:8px;font-size:.7rem;text-decoration:none;color:var(--m)}nav a.on{color:#fff}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+svg{display:block;width:100%;height:auto}.scroll{overflow-x:auto}.scroll svg{min-width:680px}
+.flow{stroke-dasharray:7 7;animation:f 1s linear infinite}@keyframes f{to{stroke-dashoffset:-14}}
+.tl{border-left:2px solid var(--l);padding-left:22px}.tl>div{position:relative;margin-bottom:26px}.tl>div:before{content:"";position:absolute;left:-29px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.mx{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:300px}.mx button{aspect-ratio:1;padding:0;color:#10162a;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--c)}
+q{display:block;font:italic clamp(1.5rem,3.5vw,2.5rem)/1.35 "Source Serif 4",Georgia,serif;margin-bottom:22px}
+@media(max-width:760px){main{padding:0 16px 90px}nav{top:auto;bottom:0;left:0;right:0;transform:none;flex-direction:row;justify-content:space-around;background:var(--bg);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style></head><body><div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+// Fill these in, then the placeholder buttons become real links.
+const LINKS={GitHub:'',LinkedIn:'',Email:'',CV:''};
+const {useState,useEffect,useRef}=React, h=React.createElement;
+const tags=a=>a.map(x=>h('span',{className:'tag',key:x},x));
+const Sec=(id,title,intro,...kids)=>h('section',{id,className:'rv'},h('h2',null,title),intro&&h('p',null,intro),...kids);
+
+function Link({k,label}){const [msg,set]=useState(false),u=LINKS[k];
+ return u?h('a',{className:'btn',href:k==='Email'?'mailto:'+u:u,target:'_blank',rel:'noopener'},label||k)
+ :h('button',{onClick:()=>set(!msg)},msg?k+': coming soon':(label||k)+' (placeholder)')}
+
+function Network(){const ref=useRef();useEffect(()=>{const c=ref.current,g=c.getContext('2d');let id,m={x:-999,y:-999};
+ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const N=Array.from({length:55},()=>({x:Math.random(),y:Math.random(),a:(Math.random()-.5)/2500,b:(Math.random()-.5)/2500}));
+ const draw=()=>{const W=c.width=c.clientWidth,H=c.height=c.clientHeight;
+  N.forEach(n=>{n.x+=n.a;n.y+=n.b;if(n.x<0||n.x>1)n.a*=-1;if(n.y<0||n.y>1)n.b*=-1});
+  N.forEach((n,i)=>{const x=n.x*W,y=n.y*H,near=Math.hypot(x-m.x,y-m.y)<140;
+   N.slice(i+1).forEach(o=>{const d=Math.hypot(x-o.x*W,y-o.y*H);if(d<130){g.strokeStyle=`rgba(${near?'69,214,230':'90,120,220'},${(1-d/130)*.6})`;g.beginPath();g.moveTo(x,y);g.lineTo(o.x*W,o.y*H);g.stroke()}});
+   g.fillStyle=near?'#45d6e6':i%5?'#4c7dff':'#9b7bff';g.fillRect(x-2.5,y-2.5,5,5)});
+  if(!still)id=requestAnimationFrame(draw)};
+ const mv=e=>{const r=c.getBoundingClientRect();m={x:e.clientX-r.left,y:e.clientY-r.top}};
+ addEventListener('pointermove',mv);draw();return()=>{cancelAnimationFrame(id);removeEventListener('pointermove',mv)}},[]);
+ return h('canvas',{ref,'aria-hidden':true})}
+
+const CAP=['Patient Access','Clinical Care','Diagnostics','Revenue Management'];
+const APP=['Booking Portal','Health Records','Lab System','Billing Suite'];
+const TEC=['Cloud Web Platform','Integration Hub','Database Cluster','Identity Service'];
+const E=[['c0','a0'],['c1','a1'],['c2','a2'],['c2','a1'],['c3','a3'],['c0','a1'],['a0','t0'],['a0','t3'],['a1','t2'],['a1','t3'],['a2','t1'],['a2','t2'],['a3','t2'],['a3','t1']];
+function EALab(){const [s,set]=useState('a1');
+ const name=id=>({c:CAP,a:APP,t:TEC})[id[0]][+id[1]];
+ const up='cat', on=new Set([s]);
+ // walk the layers away from the selected node only
+ [-1,1].forEach(dir=>{let front=[s];while(front.length){const next=[];E.forEach(([x,y])=>{const from=dir>0?x:y,to=dir>0?y:x;if(front.includes(from)){on.add(to);next.push(to)}});front=next}});
+ const pos=id=>[150+ +id[1]*195,70+up.indexOf(id[0])*150];
+ const links=E.filter(([x,y])=>s===x||s===y).map(([x,y])=>name(x===s?y:x));
+ return h('div',{className:'card'},h('div',{className:'scroll'},h('svg',{viewBox:'0 0 840 440',role:'group','aria-label':'Fictional healthcare architecture'},
+  ['Capabilities','Applications','Technology'].map((l,i)=>h('g',{key:l},h('rect',{x:5,y:20+i*150,width:830,height:100,rx:14,fill:['#4c7dff14','#9b7bff14','#45d6e614'][i]}),h('text',{x:18,y:40+i*150,fill:'#9ba7c4',fontSize:12},l))),
+  E.map(([x,y])=>{const [a,b]=pos(x),[c,d]=pos(y),l=on.has(x)&&on.has(y);return h('path',{key:x+y,className:l?'flow':'',d:`M${a} ${b+24}C${a} ${b+85} ${c} ${d-85} ${c} ${d-24}`,fill:'none',stroke:l?'#45d6e6':'#27324f',strokeWidth:l?2.5:1})}),
+  ['c','a','t'].flatMap(k=>[0,1,2,3].map(i=>{const id=k+i,[x,y]=pos(id);return h('g',{key:id,tabIndex:0,role:'button','aria-pressed':s===id,onClick:()=>set(id),onKeyDown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set(id)}},style:{cursor:'pointer',opacity:on.has(id)?1:.4}},
+   h('rect',{x:x-84,y:y-24,width:168,height:48,rx:10,fill:s===id?'#4c7dff':'#121a30',stroke:on.has(id)?'#45d6e6':'#27324f'}),h('text',{x,y:y+4,textAnchor:'middle',fill:'#e9edf8',fontSize:12.5},name(id)))})))),
+  h('div',{'aria-live':'polite'},h('h3',null,name(s)),h('p',null,'Directly connected to: '+links.join(', ')+'.')))}
+
+const CTRL={'Unauthorised access':['Multi-factor authentication','Role-based access review'],'Data loss':['Tested backups','Recovery procedure'],'Unpatched system':['Patch schedule','Vulnerability scanning'],'Phishing':['Awareness training','Email filtering']};
+const level=n=>n>=15?['High','#f2708a']:n>=8?['Medium','#f7c66a']:['Low','#6fdcae'];
+function CyberLab(){const [v,set]=useState([3,2,2]),[cell,pick]=useState([4,3]),[risk,setR]=useState('Phishing');
+ const max=Math.max(...v), score=cell[0]*cell[1];
+ return h('div',{className:'grid'},
+  h('div',{className:'card'},h('h3',null,'CIA asset classification'),h('p',null,'Rate a fictional patient records database.'),
+   h('svg',{viewBox:'0 0 200 150',style:{maxWidth:220},'aria-hidden':true},h('path',{d:'M100 18L178 132H22Z',fill:'#4c7dff18',stroke:'#4c7dff'}),[[100,18],[178,132],[22,132]].map((p,i)=>h('circle',{key:i,cx:p[0],cy:p[1],r:5+v[i]*4,fill:['#45d6e6','#9b7bff','#4c7dff'][i]}))),
+   ['Confidentiality','Integrity','Availability'].map((n,i)=>h('label',{key:n,style:{display:'block'}},n+': '+['Low','Medium','High'][v[i]-1],h('input',{type:'range',min:1,max:3,value:v[i],onChange:e=>set(v.map((x,j)=>j===i?+e.target.value:x))}))),
+   h('h3',null,'Classification: '+['Low','Moderate','Critical'][max-1]),h('p',null,'This exercise uses the highest of the three ratings.')),
+  h('div',{className:'card'},h('h3',null,'Risk matrix'),h('p',null,'Likelihood runs upwards, impact runs to the right. Choose a cell.'),
+   h('div',{className:'mx'},[5,4,3,2,1].flatMap(l=>[1,2,3,4,5].map(i=>h('button',{key:l+'-'+i,'aria-label':`Likelihood ${l}, impact ${i}`,style:{background:level(l*i)[1],outline:cell[0]===l&&cell[1]===i?'3px solid #fff':undefined},onClick:()=>pick([l,i])},l*i)))),
+   h('h3',{style:{marginTop:16}},`${level(score)[0]} risk, score ${score}`),h('p',null,`Likelihood ${cell[0]} × impact ${cell[1]}.`)),
+  h('div',{className:'card'},h('h3',null,'Control mapping'),h('p',null,'Pick a risk to see example controls.'),
+   h('div',{className:'row'},Object.keys(CTRL).map(k=>h('button',{key:k,className:risk===k?'on':'',onClick:()=>setR(k)},k))),
+   h('ul',null,CTRL[risk].map(x=>h('li',{key:x},x))),h('p',null,'Illustrative only, not a formal framework mapping.')))}
+
+const PR=[
+ ['Enterprise Architecture','Conceptual demonstration','#4c7dff',['Business Capability Mapping','Application Architecture','Technology Architecture','Application Portfolio Management','Technology Portfolio Management','ArchiMate Modeling','TOGAF-based documentation'],'#lab','Explore the fictional model'],
+ ['Cybersecurity and GRC','Conceptual demonstration','#45d6e6',['CIA Asset Classification','Cybersecurity Governance','Risk and Control Mapping','Security Documentation','Framework Awareness'],'#cyber','Try the lab'],
+ ['Data Analytics','Portfolio in progress','#9b7bff',['SQL Analysis','Python Fundamentals','Power BI Dashboards','Data Visualization']],
+ ['Masari, Riyadh Metro navigation','Android project, details to be added','#f2708a',['Kotlin','Android Studio','Firebase','Cloud Firestore']]];
+function Art({i,c}){const s={stroke:c,fill:'none',strokeWidth:3};
+ const d=['M40 30h80v30H40zM200 30h80v30h-80zM120 100h80v30h-80zM80 60v20h80v20M240 60v20h-80','M160 20l55 20v40c0 30-25 50-55 60-30-10-55-30-55-60V40zM135 75l18 18 32-34','M50 130h220M70 130V85h30v45M125 130V55h30v75M180 130V95h30v35M235 130V30h30v100','M30 120C90 120 90 40 160 40S230 110 290 70M30 45C110 45 150 130 290 125'][i];
+ return h('svg',{viewBox:'0 0 320 150',style:{background:c+'14',borderRadius:12,marginBottom:14},'aria-hidden':true},h('path',{d,...s}),h('path',{d,...s,stroke:'#fff',strokeWidth:1,className:'flow'}))}
+
+const NAV=[['top','JA','Home'],['about','Me','About'],['work','Work','Projects'],['lab','EA','Architecture lab'],['cyber','Sec','Cybersecurity lab'],['certs','Cert','Certifications'],['exp','Exp','Experience'],['contact','Hi','Contact']];
+const STEPS=[['Foundation','IT and Cybersecurity graduate, with strong problem-solving and analytical skills.'],['Security practice','Cybersecurity internship at Saudi Electricity Company: governance, documentation and CMDB validation.'],['Architecture','Enterprise Architecture and Digital Transformation at X-Shift, alongside Cybersecurity Governance and Risk Management.'],['Certification','TOGAF Enterprise Architecture Practitioner.'],['Next','A fast learner who adapts quickly, building toward secure, well-structured digital environments.']];
+const CERTS=[['Artificial Intelligence and Its Advanced Applications','SDAIA'],['Fundamentals of Artificial Intelligence','SDAIA'],['Introduction to Cybersecurity','National Cybersecurity Authority'],['Python Essentials 1','Cisco Networking Academy'],['Networking Fundamentals','Akamai Technologies'],['Windows Server Management and Security','University of Colorado'],['The Structured Query Language (SQL)','University of Colorado Boulder'],['Cybersecurity Incident Response Analysis','stc']];
+const JOBS=[['Enterprise Architecture Engineer','X-Shift, Digital Transformation Department',['Enterprise Architecture documentation','Business Capability Mapping','Application and Technology Architecture','Portfolio Management','Architecture Repository Management','Cross-domain integration','Cybersecurity asset classification']],['Cybersecurity Intern','Saudi Electricity Company',['Cybersecurity documentation','Security governance support','CMDB validation','Security guidelines and organisational requirements']]];
+
+function App(){const [a,setA]=useState('top');
+ useEffect(()=>{const spy=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&setA(e.target.id)),{rootMargin:'-40% 0px -55%'});
+  const rv=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.04});
+  document.querySelectorAll('section').forEach(s=>spy.observe(s));document.querySelectorAll('.rv').forEach(s=>rv.observe(s));},[]);
+ return h(React.Fragment,null,
+  h('nav',{'aria-label':'Sections'},NAV.map(([id,s,l])=>h('a',{key:id,href:'#'+id,title:l,'aria-label':l,className:a===id?'on':''},s))),
+  h('main',null,
+   h('section',{id:'top',className:'hero'},h(Network),h('h3',{style:{color:'var(--c)'}},'Jinan Alsadoni'),h('h1',null,'Engineering the Architecture of Tomorrow.'),
+    h('h3',null,'Enterprise Architecture Engineer | Digital Transformation | Cybersecurity Governance (GRC)'),
+    h('p',null,'I connect business strategy, technology architecture, and cybersecurity governance to create structured, scalable, and secure digital environments.'),
+    h('div',{className:'row'},h('a',{className:'btn on',href:'#work'},'View My Projects'),h(Link,{k:'CV',label:'Download CV'}),h(Link,{k:'GitHub'}),h(Link,{k:'LinkedIn'}))),
+   Sec('about','A professional journey',null,h('div',{className:'tl'},STEPS.map(([t,d])=>h('div',{key:t},h('h3',null,t),h('p',null,d))))),
+   Sec('work','Featured projects','Each card says whether it is a demonstration or still being documented.',h('div',{className:'grid'},PR.map(([t,st,c,items,href,cta],i)=>h('article',{key:t,className:'card'},h(Art,{i,c}),h('h3',null,t),h('p',{style:{color:c}},st),h('div',null,tags(items)),href&&h('p',{style:{marginTop:14}},h('a',{href},cta)))))),
+   Sec('lab','Enterprise Architecture Lab','A fictional healthcare organisation with synthetic data. Select any component to trace what supports it and what depends on it.',h(EALab)),
+   Sec('cyber','Cybersecurity Lab','An educational demonstration using fictional data.',h(CyberLab)),
+   Sec('certs','Certifications and learning',null,h('div',{className:'card',style:{borderColor:'var(--v)',marginBottom:18}},h('h2',null,'TOGAF Enterprise Architecture Practitioner'),h('p',null,'Professional certification')),h('div',{className:'grid'},CERTS.map(([t,o])=>h('div',{key:t,className:'card'},h('h3',null,t),h('p',null,o))))),
+   Sec('exp','Professional experience',null,h('div',{className:'tl'},JOBS.map(([r,o,i])=>h('div',{key:o},h('h3',null,r),h('p',null,o),h('div',null,tags(i)))))),
+   Sec('contact','Let’s connect',null,h('q',null,'Curiosity drives innovation. Architecture gives it structure.'),h('div',{className:'row'},h(Link,{k:'LinkedIn'}),h(Link,{k:'GitHub'}),h(Link,{k:'Email'})))))}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script></body></html>
